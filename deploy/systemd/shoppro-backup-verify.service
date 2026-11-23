@@ -1,0 +1,18 @@
+[Unit]
+Description=ShopPro BD backup verification (download, decrypt, restore into a throwaway database)
+After=postgresql.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=shoppro
+WorkingDirectory=/opt/shoppro/app
+EnvironmentFile=/etc/shoppro/app.env
+Environment=BACKUP_TMP_DIR=/var/lib/shoppro/backup-tmp
+ExecStart=/usr/bin/npm run --silent backup -- verify
+ExecStart=/usr/bin/npm run --silent backup -- restore-test
+TimeoutStartSec=4h
+Nice=10
+IOSchedulingClass=idle
+PrivateTmp=true
+NoNewPrivileges=true

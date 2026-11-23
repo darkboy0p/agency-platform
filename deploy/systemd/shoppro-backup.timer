@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily ShopPro BD backup (02:30 Bangladesh time)
+
+[Timer]
+OnCalendar=*-*-* 20:30:00 UTC
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

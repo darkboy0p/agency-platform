@@ -1,0 +1,19 @@
+[Unit]
+Description=ShopPro BD encrypted backup (all databases)
+After=postgresql.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=shoppro
+WorkingDirectory=/opt/shoppro/app
+EnvironmentFile=/etc/shoppro/app.env
+Environment=BACKUP_TMP_DIR=/var/lib/shoppro/backup-tmp
+# Back up, then apply the retention policy only if the backup itself succeeded.
+ExecStart=/usr/bin/npm run --silent backup -- run
+ExecStartPost=/usr/bin/npm run --silent backup -- prune
+TimeoutStartSec=3h
+Nice=10
+IOSchedulingClass=idle
+PrivateTmp=true
+NoNewPrivileges=true

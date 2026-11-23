@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily ShopPro BD subscription run (06:00 Bangladesh time)
+
+[Timer]
+OnCalendar=*-*-* 00:00:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

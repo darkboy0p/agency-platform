@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly ShopPro BD backup restore test (Sunday 04:30 Bangladesh time)
+
+[Timer]
+OnCalendar=Sun *-*-* 22:30:00 UTC
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

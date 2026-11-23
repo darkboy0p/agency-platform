@@ -1,0 +1,11 @@
+[Unit]
+Description=ShopPro BD daily subscription run (renewal invoices, reminders, grace, suspension)
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=shoppro
+WorkingDirectory=/opt/shoppro/app
+EnvironmentFile=/etc/shoppro/app.env
+ExecStart=/usr/bin/npm run --silent subscriptions:process
+NoNewPrivileges=true
