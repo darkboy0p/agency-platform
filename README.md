@@ -1,3 +1,5 @@
+
+
 # Agency Platform (managed website platform for Bangladesh clients)
 
 One shared application, many client websites, **one separate PostgreSQL database per client**.
@@ -201,3 +203,5 @@ Customer accounts (shoppers logging in), advanced business analytics, automatic 
 - `docs/02-hosting-options.md` - free vs paid hosting, with limits and sources (checked 30 Oct 2026)
 - `docs/03-environments.md` - development / demo / production separation
 - `docs/04-status.md` - what is built, tested, not built
+# agency-platform
+agency-platform
