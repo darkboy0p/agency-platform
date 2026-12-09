@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly AVERIX backup restore verification
+
+[Timer]
+OnCalendar=Sun *-*-* 04:30:00
+Persistent=true
+RandomizedDelaySec=10m
+Unit=shoppro-backup-verify.service
+
+[Install]
+WantedBy=timers.target

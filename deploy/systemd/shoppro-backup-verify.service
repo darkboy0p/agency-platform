@@ -1,0 +1,29 @@
+[Unit]
+Description=Weekly AVERIX backup restore verification
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=averix
+Group=averix
+WorkingDirectory=/var/www/averix/agency-platform
+EnvironmentFile=/etc/averix/app.env
+Environment=NODE_ENV=production
+Environment=BACKUP_TMP_DIR=/var/lib/averix/backup-tmp
+ExecStart=/usr/bin/env npm run backup -- restore-test
+UMask=0077
+Nice=15
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/averix

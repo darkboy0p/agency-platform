@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the AVERIX email queue worker every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+Persistent=true
+AccuracySec=10s
+Unit=shoppro-email.service
+
+[Install]
+WantedBy=timers.target

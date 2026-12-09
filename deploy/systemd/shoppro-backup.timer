@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily encrypted AVERIX database backup
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=5m
+Unit=shoppro-backup.service
+
+[Install]
+WantedBy=timers.target

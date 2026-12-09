@@ -1,0 +1,23 @@
+# Local development database ONLY. Free. Run:  docker compose up -d
+# This single Postgres server will hold the control-plane database AND the
+# separate per-client databases created during development.
+services:
+  postgres:
+    image: postgres:16
+    container_name: agency-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: devpassword      # development only - never reuse anywhere real
+      POSTGRES_DB: agency_control
+    ports:
+      - "127.0.0.1:5432:5432"             # only reachable from your own computer
+    volumes:
+      - agency_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  agency_pgdata:

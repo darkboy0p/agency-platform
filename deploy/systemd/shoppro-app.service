@@ -1,0 +1,37 @@
+[Unit]
+Description=AVERIX TECHNOLOGIES SaaS web application
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=averix
+Group=averix
+WorkingDirectory=/var/www/averix/agency-platform
+EnvironmentFile=/etc/averix/app.env
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3000
+ExecStart=/usr/bin/env npm run start -- --hostname 127.0.0.1 --port 3000
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=120
+TimeoutStopSec=30
+KillSignal=SIGTERM
+UMask=0077
+
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/www/averix/agency-platform/.next/cache /var/lib/averix
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily AVERIX subscription lifecycle processing
+
+[Timer]
+OnCalendar=*-*-* 06:00:00
+Persistent=true
+RandomizedDelaySec=5m
+Unit=shoppro-subscriptions.service
+
+[Install]
+WantedBy=timers.target
