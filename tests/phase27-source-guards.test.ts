@@ -40,6 +40,8 @@ describe("Phase 2.7 source security guards",()=>{
  it("rejects malformed hostnames and permits only valid punycode double hyphens",()=>{
   for(const bad of ["foo_bar.com","foo@bar.com","foo/bar.com","foo--bar.com","foo.com/path","foo.com\n.evil","foo..com","xn--ab--cd.de","-foo.com","foo-.com","foo.123"])expect(normalizeHostname(bad)).toBeNull();
   expect(normalizeHostname("WWW.Example.COM.")).toBe("www.example.com");
+  expect(normalizeHostname("95.167.57.41")).toBe("95.167.57.41");
+  expect(normalizeHostname("95.167.57.999")).toBeNull();
   expect(normalizeHostname("xn--bcher-kva.de")).toBe("xn--bcher-kva.de");
  });
 });

@@ -29,9 +29,11 @@ describe("hostname normalization", () => {
   it("cleans valid hosts", () => {
     expect(normalizeHostname("ClientBrand.COM:443")).toBe("clientbrand.com");
     expect(normalizeHostname("shop.example.com.")).toBe("shop.example.com");
+    expect(normalizeHostname("95.167.57.41")).toBe("95.167.57.41");
+    expect(normalizeHostname("95.167.57.41:8080")).toBe("95.167.57.41");
   });
   it("rejects junk", () => {
-    for (const bad of ["", "localhost", "127.0.0.1", "a b.com", "-x.com", "x..com", "evil.com/../a", "<script>.com"])
+    for (const bad of ["", "localhost", "256.167.57.41", "95.167.57.999", "a b.com", "-x.com", "x..com", "evil.com/../a", "<script>.com"])
       expect(normalizeHostname(bad)).toBeNull();
   });
 });
